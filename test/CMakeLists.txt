@@ -1,15 +1,12 @@
 message(STATUS "Build test suite for local ArangoDB: ${BULID_LOCAL_TESTS}")
 message(STATUS "Build test suite for remote ArangoDB: ${BULID_REMOTE_TESTS}")
 
-#https://stackoverflow.com/questions/12540970/how-to-make-gtest-build-mdd-instead-of-mtd-by-default-using-cmake
-if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
-   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-endif()
-
-include(CTest)
+#include(CTest)
 enable_testing()
 find_package(Threads)
-add_subdirectory(googletest REQUIRED)
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)          # gtest/gmock headers and libs are not installed
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)  # Windows only, harmless elsewhere
+add_subdirectory(googletest EXCLUDE_FROM_ALL)
 
 # -------------------------------------
 # Build test program
