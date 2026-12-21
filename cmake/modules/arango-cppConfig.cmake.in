@@ -9,5 +9,10 @@ if(NOT TARGET arango-cpp::arango-cpp)
     include("@PACKAGE_JSONARANGO_INSTALL_CONFIGDIR@/arango-cppTargets.cmake")
 endif()
 
+include(CMakeFindDependencyMacro)
+if(@USE_SPDLOG_PRECOMPILED@)
+   find_dependency(spdlog CONFIG)
+endif()
+
 # Recommended check at the end of a cmake config file.
 check_required_components(arango-cpp)

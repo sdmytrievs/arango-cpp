@@ -26,8 +26,7 @@ if(BUILD_SHARED_LIBS)
 
     if(USE_SPDLOG_PRECOMPILED)
        target_compile_definitions(arango-cpp PUBLIC USE_SPDLOG_PRECOMPILED)
-       #target_link_libraries(arango-cpp PUBLIC spdlog::spdlog )
-       target_link_libraries(arango-cpp PUBLIC fmt::fmt )
+       target_link_libraries(arango-cpp PUBLIC spdlog::spdlog_header_only )
     endif()
 
     install( TARGETS arango-cpp
@@ -55,8 +54,7 @@ if(BUILD_STATIC_LIBS)
     endif()
     if(USE_SPDLOG_PRECOMPILED)
         target_compile_definitions(arango-cpp-static PUBLIC USE_SPDLOG_PRECOMPILED)
-        #target_link_libraries(arango-cpp-static PUBLIC spdlog::spdlog )
-        target_link_libraries(arango-cpp-static PUBLIC fmt::fmt )
+        target_link_libraries(arango-cpp-static PUBLIC spdlog::spdlog_header_only)
     endif()
 
    install( TARGETS arango-cpp-static
