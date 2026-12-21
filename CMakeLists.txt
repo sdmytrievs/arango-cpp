@@ -1,5 +1,5 @@
 # Require a certain version of cmake
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.16..4.2)
 
 # Set the name of the project
 project(arango-cpp VERSION 1.1.0 LANGUAGES CXX C)
@@ -125,7 +125,7 @@ endif()
 
 # Run the tests
 if(BULID_LOCAL_TESTS OR BULID_REMOTE_TESTS )
-    add_subdirectory(tests)
+    add_subdirectory(test)
 endif()
 
 # Install the cmake config files that permit users to use find_package(arango-cpp)
